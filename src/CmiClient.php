@@ -195,7 +195,7 @@ class CmiClient
 
         $gatewayUrl = config('cmi.base_uri', 'https://testpayment.cmi.co.ma/fim/est3Dgate');
 
-        return response()->view('cmi::redirect', [
+        return response()->view(config('cmi.redirect_view', 'cmi::redirect'), [
             'gatewayUrl' => $gatewayUrl,
             'fields' => $fields,
         ]);
@@ -224,7 +224,8 @@ class CmiClient
     private function storePendingTransaction(array $fields): void
     {
         try {
-            Models\CmiTransaction::create([
+            $model = config('cmi.transaction_model', Models\CmiTransaction::class);
+            $model::create([
                 'oid' => $fields['oid'] ?? null,
                 'amount' => $fields['amount'] ?? null,
                 'currency' => $fields['currency'] ?? null,

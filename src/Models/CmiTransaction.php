@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class CmiTransaction extends Model
 {
-    protected $table = 'cmi_transactions';
-
     protected $fillable = [
         'oid',
         'amount',
@@ -23,6 +21,13 @@ class CmiTransaction extends Model
         'raw_request',
         'raw_response',
     ];
+
+    public function __construct(array $attributes = [])
+    {
+        parent::__construct($attributes);
+
+        $this->setTable(config('cmi.table_name', 'cmi_transactions'));
+    }
 
     protected $casts = [
         'raw_request' => 'array',

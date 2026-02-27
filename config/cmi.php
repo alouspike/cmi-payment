@@ -92,4 +92,43 @@ return [
     */
     'route_prefix' => env('CMI_ROUTE_PREFIX', 'cmi'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Database Table Name
+    |--------------------------------------------------------------------------
+    */
+    'table_name' => env('CMI_TABLE_NAME', 'cmi_transactions'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Transaction Type
+    |--------------------------------------------------------------------------
+    | PreAuth or Auth depending on your CMI merchant setup.
+    */
+    'tran_type' => env('CMI_TRAN_TYPE', 'PreAuth'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Store Type
+    |--------------------------------------------------------------------------
+    */
+    'store_type' => env('CMI_STORE_TYPE', '3D_PAY_HOSTING'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Redirect Blade View
+    |--------------------------------------------------------------------------
+    | The Blade view used to render the auto-submit form that redirects
+    | the customer to the CMI gateway.
+    */
+    'redirect_view' => env('CMI_REDIRECT_VIEW', 'cmi::redirect'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Transaction Model Class
+    |--------------------------------------------------------------------------
+    | You may replace this with your own model that extends CmiTransaction.
+    */
+    'transaction_model' => Alouspike\CmiPayment\Models\CmiTransaction::class,
+
 ];

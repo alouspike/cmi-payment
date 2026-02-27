@@ -8,7 +8,6 @@ use Alouspike\CmiPayment\Events\CmiCallbackReceived;
 use Alouspike\CmiPayment\Events\CmiPaymentFailed;
 use Alouspike\CmiPayment\Events\CmiPaymentSucceeded;
 use Alouspike\CmiPayment\Exceptions\InvalidHashException;
-use Alouspike\CmiPayment\Models\CmiTransaction;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -86,7 +85,8 @@ class CmiCallbackController extends Controller
                 return;
             }
 
-            $transaction = CmiTransaction::where('oid', $orderId)->first();
+            $model = config('cmi.transaction_model', \Alouspike\CmiPayment\Models\CmiTransaction::class);
+            $transaction = $model::where('oid', $orderId)->first();
 
             if ($transaction) {
                 $transaction->update([
@@ -100,7 +100,7 @@ class CmiCallbackController extends Controller
                     'raw_response' => $data,
                 ]);
             } else {
-                CmiTransaction::create([
+                $model::create([
                     'oid' => $orderId,
                     'amount' => $response->getAmount(),
                     'currency' => $response->getCurrency(),

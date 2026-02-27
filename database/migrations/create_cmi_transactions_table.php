@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('cmi_transactions', function (Blueprint $table) {
+        Schema::create(config('cmi.table_name', 'cmi_transactions'), function (Blueprint $table) {
             $table->id();
             $table->string('oid')->index();
             $table->decimal('amount', 12, 2)->nullable();
@@ -29,6 +29,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('cmi_transactions');
+        Schema::dropIfExists(config('cmi.table_name', 'cmi_transactions'));
     }
 };
